@@ -9,4 +9,10 @@ urlpatterns = [
     path('create/', views.blog_create, name='blog_create'),
     path('<int:pk>/update/', views.blog_update, name='blog_update'),
     path('<int:pk>/delete/', views.blog_delete, name='blog_delete'),
+    path('register/', views.register, name='register'),
+    path('login/', views.user_login, name='user_login'),
+    path('logout/', views.user_logout, name='user_logout'),
+    path('myblogs/', views.my_blogs, name='my_blogs'),
+    path('home/', views.home, name='home'),
+
 ]

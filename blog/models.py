@@ -1,7 +1,26 @@
-from django.db import models
+# from django.db import models
 
-# Create your models here.
+# # Create your models here.
+# class Blog(models.Model):
+#     title = models.CharField(max_length=200)
+#     content = models.TextField()
+#     created_at = models.DateTimeField(auto_now_add=True)
+#     updated_at = models.DateTimeField(auto_now=True)
+#     isPublished = models.BooleanField(default=False)
+#     number_of_views = models.PositiveSmallIntegerField(default=0)
+#     def __str__(self):
+#         return self.title
+
+
+from django.db import models
+from django.contrib.auth.models import User
+
 class Blog(models.Model):
+    author = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='blogs'
+    )
     title = models.CharField(max_length=200)
     content = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)

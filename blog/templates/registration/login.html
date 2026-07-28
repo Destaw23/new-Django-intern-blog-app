@@ -1,0 +1,28 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Login{% endblock %}
+{% block content %}
+
+</style>
+<div class=" bg-white p-8 rounded shadow">
+    <h2 class="text-3xl font-bold mb-6">
+        Login
+    </h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button
+        class="bg-blue-600 text-white px-5 py-2 rounded hover:bg-blue-700">
+            Login
+        </button>
+    </form>
+    <p class="mt-6">
+        Don't have an account?
+        <a href="{% url 'register' %}"
+        class="text-blue-600 font-semibold hover:underline">
+            Register
+        </a>
+    </p>
+<p>{{ session_id }}</p>
+</div>
+{% endblock %}
